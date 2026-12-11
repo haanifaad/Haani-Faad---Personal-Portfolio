@@ -5,27 +5,30 @@
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-canvas: #f7f8fa;
-  --color-surface: #ffffff;
+  --color-pearl: #fafbfd;
+  --color-ivory: #f5f7fb;
+  --color-cool-surface: #eef2f9;
   --color-ink: #0b1324;
-  --color-ink-muted: #475569;
-  --color-navy-deep: #090f1d;
-  --color-navy-elevated: #111a2e;
+  --color-charcoal: #1e293b;
+  --color-slate-muted: #526077;
   --color-cobalt: #2563eb;
   --color-cobalt-dark: #1d4ed8;
-  --color-cobalt-soft: #60a5fa;
+  --color-ice: #93c5fd;
+  --color-indigo-soft: #6366f1;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-canvas);
+    background-color: var(--color-pearl);
     color: var(--color-ink);
     scroll-behavior: smooth;
     overflow-x: clip;
   }
 
   body {
+    background-color: var(--color-pearl);
+    color: var(--color-ink);
     overflow-x: clip;
   }
 
@@ -43,6 +46,92 @@
   }
 }
 
+/* Differentiated Multi-Tier Spatial Glassmorphism System */
+@layer utilities {
+  /* 1. Navigation Glass */
+  .glass-nav {
+    background: rgba(250, 251, 253, 0.74);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+      0 1px 0 rgba(11, 19, 36, 0.05),
+      0 12px 32px -22px rgba(11, 19, 36, 0.14);
+  }
+
+  /* 2. Information-Card Glass */
+  .glass-info {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.84) 0%,
+      rgba(246, 249, 255, 0.68) 100%
+    );
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      0 0 0 1px rgba(15, 23, 42, 0.055),
+      0 18px 44px -26px rgba(15, 23, 42, 0.14);
+  }
+
+  /* 3. Floating Decorative Glass */
+  .glass-float {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.68) 0%,
+      rgba(219, 234, 254, 0.34) 100%
+    );
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 12px 30px -16px rgba(37, 99, 235, 0.16);
+  }
+
+  /* 4. Project-Card Glass */
+  .glass-project {
+    background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.88) 0%,
+      rgba(244, 247, 254, 0.74) 100%
+    );
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 0 0 1px rgba(15, 23, 42, 0.065),
+      0 26px 64px -32px rgba(15, 23, 42, 0.18);
+  }
+
+  /* 5. Contact-Panel Glass */
+  .glass-contact {
+    background: linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(238, 244, 255, 0.76) 100%
+    );
+    backdrop-filter: blur(26px) saturate(155%);
+    -webkit-backdrop-filter: blur(26px) saturate(155%);
+    border: 1px solid rgba(255, 255, 255, 0.98);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 0 0 1px rgba(37, 99, 235, 0.08),
+      0 30px 70px -36px rgba(37, 99, 235, 0.2);
+  }
+
+  /* Clean translucent studio dock safe over WebGL (no backdrop-filter over canvas) */
+  .studio-dock-surface {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.98),
+      0 14px 32px -18px rgba(15, 23, 42, 0.16);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -57,30 +146,16 @@
   }
 }
 
-@keyframes subtle-drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -8px, 0);
-  }
-}
-
-.animate-subtle-drift {
-  animation: subtle-drift 7s ease-in-out infinite;
-}
-
 .bg-architectural-grid {
   background-image:
-    linear-gradient(to right, rgba(11, 19, 36, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 19, 36, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(11, 19, 36, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 19, 36, 0.04) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
-.bg-architectural-grid-dark {
-  background-image:
-    linear-gradient(to right, rgba(248, 250, 252, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(248, 250, 252, 0.04) 1px, transparent 1px);
-  background-size: 64px 64px;
+.ambient-pearl-field {
+  background:
+    radial-gradient(60% 48% at 72% 24%, rgba(37, 99, 235, 0.095) 0%, transparent 70%),
+    radial-gradient(45% 42% at 22% 72%, rgba(99, 102, 241, 0.065) 0%, transparent 72%),
+    linear-gradient(180deg, #fafbfd 0%, #f5f7fb 55%, #f2f5fb 100%);
 }

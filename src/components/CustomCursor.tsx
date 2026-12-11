@@ -12,8 +12,8 @@ export function CustomCursor() {
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
 
-  const ringX = useSpring(mouseX, { stiffness: 360, damping: 32, mass: 0.45 });
-  const ringY = useSpring(mouseY, { stiffness: 360, damping: 32, mass: 0.45 });
+  const ringX = useSpring(mouseX, { stiffness: 380, damping: 32, mass: 0.42 });
+  const ringY = useSpring(mouseY, { stiffness: 380, damping: 32, mass: 0.42 });
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -81,12 +81,12 @@ export function CustomCursor() {
     return null;
   }
 
-  const size = hoverType === 'labeled' ? 68 : hoverType === 'interactive' ? 40 : 24;
+  const size = hoverType === 'interactive' ? 38 : hoverType === 'labeled' ? 34 : 22;
 
   return (
     <motion.div
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-50 hidden md:flex items-center justify-center rounded-full"
+      className="pointer-events-none fixed left-0 top-0 z-50 hidden md:flex items-center justify-center"
       style={{
         x: ringX,
         y: ringY,
@@ -94,35 +94,36 @@ export function CustomCursor() {
         translateY: '-50%',
       }}
       animate={{
-        width: size,
-        height: size,
         opacity: visible ? 1 : 0,
         scale: isPressed ? 0.88 : 1,
-        backgroundColor:
-          hoverType === 'labeled'
-            ? 'rgba(37, 99, 235, 0.92)'
-            : hoverType === 'interactive'
-              ? 'rgba(37, 99, 235, 0.08)'
-              : 'rgba(37, 99, 235, 0)',
-        borderColor:
-          hoverType === 'labeled'
-            ? 'rgba(37, 99, 235, 0.95)'
-            : hoverType === 'interactive'
-              ? 'rgba(37, 99, 235, 0.65)'
-              : 'rgba(37, 99, 235, 0.32)',
       }}
-      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
     >
-      <div
-        className="h-full w-full rounded-full border transition-colors duration-150 flex items-center justify-center"
-        style={{ borderColor: 'inherit' }}
-      >
-        {hoverType === 'labeled' && cursorLabel ? (
-          <span className="text-[11px] font-medium tracking-tight text-white select-none">
-            {cursorLabel}
-          </span>
-        ) : null}
-      </div>
+      <motion.div
+        animate={{
+          width: size,
+          height: size,
+          backgroundColor:
+            hoverType === 'interactive'
+              ? 'rgba(37, 99, 235, 0.06)'
+              : hoverType === 'labeled'
+                ? 'rgba(37, 99, 235, 0.08)'
+                : 'rgba(37, 99, 235, 0)',
+          borderColor:
+            hoverType === 'interactive' || hoverType === 'labeled'
+              ? 'rgba(37, 99, 235, 0.6)'
+              : 'rgba(37, 99, 235, 0.3)',
+        }}
+        transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+        className="rounded-full border"
+      />
+
+      {/* Offset floating label for large 3D canvas surfaces — never obscures button text */}
+      {hoverType === 'labeled' && cursorLabel ? (
+        <span className="absolute left-5 top-5 rounded-lg bg-[#0B1324]/90 px-2 py-0.5 text-[11px] font-medium tracking-tight text-white shadow-sm select-none whitespace-nowrap">
+          {cursorLabel}
+        </span>
+      ) : null}
     </motion.div>
   );
 }

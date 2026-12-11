@@ -1,5 +1,6 @@
 import type { MouseEvent, ReactNode } from 'react';
 import { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
 import { calculateMagneticOffset } from '../utils/portfolioLogic';
 
@@ -16,17 +17,25 @@ interface BaseProps {
 
 interface ButtonProps extends BaseProps {
   href?: undefined;
+  to?: undefined;
   onClick?: () => void;
   type?: 'button' | 'submit' | 'reset';
 }
 
 interface AnchorProps extends BaseProps {
   href: string;
+  to?: undefined;
   external?: boolean;
   onClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
 }
 
-export type MagneticButtonProps = ButtonProps | AnchorProps;
+interface RouterLinkProps extends BaseProps {
+  to: string;
+  href?: undefined;
+  onClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
+}
+
+export type MagneticButtonProps = ButtonProps | AnchorProps | RouterLinkProps;
 
 const VARIANT_CLASSES: Record<MagneticVariant, string> = {
   primary:
@@ -82,7 +91,17 @@ export function MagneticButton(props: MagneticButtonProps) {
       style={prefersReducedMotion ? undefined : { x: springX, y: springY }}
       className="inline-flex shrink-0"
     >
-      {props.href !== undefined ? (
+      {props.to !== undefined ? (
+        <Link
+          to={props.to}
+          onClick={props.onClick}
+          aria-label={ariaLabel}
+          data-cursor-label={cursorLabel}
+          className={sharedClasses}
+        >
+          {children}
+        </Link>
+      ) : props.href !== undefined ? (
         <a
           href={props.href}
           target={props.external ? '_blank' : undefined}
